@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pylog-shipper"
+version = "0.1.0"
+description = "Tiny HTTP log shipper with batching and graceful shutdown"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Mohammed Anas Nathani", email = "mohammedanasnathani0123@gmail.com"}]
+keywords = ["logging", "shipper", "http", "observability"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff"]
+
+[project.scripts]
+pylog-shipper = "pylog_shipper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pylog_shipper*"]
