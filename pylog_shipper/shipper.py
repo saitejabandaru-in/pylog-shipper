@@ -64,6 +64,7 @@ class HTTPShipper:
         self._thread = threading.Thread(target=self._run, name="pylog-shipper", daemon=True)
         self._shipped = 0
         self._failed = 0
+        self._dropped = 0
 
     @property
     def shipped(self) -> int:
@@ -73,6 +74,10 @@ class HTTPShipper:
     def failed(self) -> int:
         return self._failed
 
+    @property
+    def dropped(self) -> int:
+        return self._dropped
+
     def start(self) -> None:
         if not self._thread.is_alive():
             self._thread.start()
@@ -81,8 +86,10 @@ class HTTPShipper:
         try:
             self._queue.put_nowait(record)
         except queue.Full:
+            self._dropped += 1
             self._failed += 1
-            log.warning("pylog-shipper queue full, dropping record")
+            if self._dropped == 1 or self._dropped % 1000 == 0:
+                log.warning("pylog-shipper queue full, dropping record (total dropped: %d)", self._dropped)
 
     def enqueue_many(self, records: Iterable[LogRecord]) -> None:
         for r in records:
