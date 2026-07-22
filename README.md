@@ -19,6 +19,27 @@ echo "hello world" | pylog-shipper --url http://localhost:8000/logs
 echo '{"level":"ERROR","message":"boom","user":"alice"}' | pylog-shipper --url http://localhost:8000/logs
 ```
 
+## Record Schema
+Each log record processed by `pylog-shipper` is serialized into a JSON object with the following fields:
+
+```json
+{
+  "ts": 1774210000.0,
+  "level": "ERROR",
+  "message": "boom",
+  "user": "alice",
+  "service": "checkout-api"
+}
+```
+
+### Fields
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `ts` | `float` | Unix timestamp (in seconds). Defaults to current time if omitted. |
+| `level` | `string` | Log severity level (e.g. `"INFO"`, `"WARNING"`, `"ERROR"`). Defaults to `"INFO"`. |
+| `message` | `string` | Primary log message text. |
+| *`extra`* | `any` | Any additional key-value pairs (e.g. `"user"`, `"service"`) are passed through dynamically into the record JSON. |
+
 ## Library
 ```python
 from pylog_shipper import HTTPShipper, LogRecord
