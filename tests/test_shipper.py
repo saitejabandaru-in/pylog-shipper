@@ -62,8 +62,10 @@ def test_enqueue_and_ship_batches_records():
 
         assert shipper.shipped == 5
         assert shipper.failed == 0
-        joined = "".join(_Recorder.received)
-        decoded = json.loads(f"[{joined}]") if joined else []
+        # Each POST body is a JSON array; parse them independently then flatten.
+        decoded = []
+        for body in _Recorder.received:
+            decoded.extend(json.loads(body))
         messages = [r["message"] for r in decoded]
         assert messages == ["m0", "m1", "m2", "m3", "m4"]
     finally:
